@@ -1,11 +1,6 @@
-//- Картка роботи портфоліо (розмітка однієї картки пишеться один раз)
-mixin work-card(work, index = 0)
-  - const label = work.category.charAt(0).toUpperCase() + work.category.slice(1)
-  article.card(data-category=work.category)
-    a.card__link(href=work.href || '#works')
-      +picture({ src: `images/${work.image}.webp`, avifSrcset: work.avif, webpSrcset: work.webp, alt: work.alt, width: 360, height: 284, lazy: index >= 3, imgClass: 'card__img' })
-      span.card__overlay
-        span.card__plus(aria-hidden='true') +
-        span.card__title= work.title
-        span.card__line
-        span.card__cat= label
+include picture
+
+mixin workCard(work, eager)
+  article.work-card&attributes(attributes)
+    +picture({ name: work.id, alt: work.alt, width: 720, height: 570, eager: eager, sizes: '(min-width: 1280px) 357px, (min-width: 768px) 30vw, 100vw' }).work-card__img
+    h3.work-card__title= work.title
