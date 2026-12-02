@@ -1,0 +1,11 @@
+section#about.section.services(aria-labelledby='services-title')
+  .container
+    h2#services-title.section__title What do we do
+    p.section__lead We are a small team of designers and makers who help brands look their best online and offline.
+    ul.services__list
+      each service in services
+        li.service
+          span.service__icon(class={ 'service__icon--accent': service.accent })
+            +icon(service.icon)
+          h3.service__title #{service.title}
+          p.service__text #{service.text}

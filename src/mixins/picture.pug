@@ -1,0 +1,30 @@
+mixin picture(opts)
+    -
+        const isLazy = opts.lazy !== false
+        const sizesAttr = opts.sizes || '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw'
+        const imgClass = opts.imgClass || 'picture__img'
+    picture.picture
+        if opts.avifSrcset
+            source(type="image/avif" srcset=opts.avifSrcset sizes=sizesAttr)
+        if opts.webpSrcset
+            source(type="image/webp" srcset=opts.webpSrcset sizes=sizesAttr)
+        if isLazy
+            img(
+                class=imgClass
+                src=opts.src
+                alt=opts.alt
+                width=opts.width
+                height=opts.height
+                loading="lazy"
+                decoding="async"
+            )
+        else
+            img(
+                class=imgClass
+                src=opts.src
+                alt=opts.alt
+                width=opts.width
+                height=opts.height
+                fetchpriority="high"
+                decoding="async"
+            )

@@ -1,4 +1,32 @@
-footer.footer
-    .footer-outer
-        .footer-inner
-            include logo
+footer#contact.footer
+  .container.footer__top
+    .footer__links
+      each col in footerCols
+        .footer__col
+          h2.footer__title #{col.title}
+          ul
+            each link in col.links
+              li
+                a.footer__link(href=link.href) #{link.label}
+
+    .newsletter
+      h2.footer__title Newsletter
+      p.footer__text Get new case studies and notes from the journal in your inbox.
+      form.form(action='#newsletter-success', method='get')
+        .form__row
+          label.visually-hidden(for='nl-email') Email address
+          input#nl-email.form__input(type='email', name='email', placeholder='Your email', required)
+          +btn('Subscribe', null)(type='submit')
+        label.form__consent
+          input(type='checkbox', name='consent', required)
+          | I agree to receive emails
+        p.form__error Please enter a valid email and accept the consent.
+      p#newsletter-success.newsletter__success(role='status') Thanks for subscribing!
+
+  .footer__bottom
+    .container.footer__bottom-inner
+      include ../includes/socials
+      p © #{site.year} #{site.name}. All rights reserved.
+
+  a.to-top(href='#top', aria-label='Back to top')
+    +icon('arrow-up')

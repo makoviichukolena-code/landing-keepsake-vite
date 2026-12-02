@@ -1,0 +1,22 @@
+section.section.clients(aria-labelledby='clients-title')
+  .container
+    h2#clients-title.section__title Clients &amp; kind words
+    p.section__lead Some of the teams that trusted us with their brands.
+    ul.clients__logos
+      each client in clients
+        li.client #{client}
+
+    figure.testimonial
+      span.testimonial__mark(aria-hidden='true') “
+      blockquote.testimonial__text
+        p #{testimonial.text}
+      figcaption.testimonial__footer
+        span.author
+          span.avatar(aria-hidden='true') #{testimonial.initials}
+          span
+            span.author__name #{testimonial.name}
+            span.author__role #{testimonial.role}
+        ul.dots(aria-hidden='true')
+          //- перша крапка активна
+          each _, i in Array(testimonial.slides).fill(0)
+            li.dots__item(class={ 'dots__item--active': i === 0 })

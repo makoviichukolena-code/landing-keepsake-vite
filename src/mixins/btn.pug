@@ -1,0 +1,14 @@
+mixin btn(text, href = null, modifier = 'primary')
+    - const classes = ['btn', `btn--`+modifier]
+    if href
+        a(href=href class=classes)&attributes(attributes)
+            if text
+                span.btn__label #{text}
+            if block
+                block
+    else
+        button(type="button" class=classes)&attributes(attributes)
+            if text
+                span.btn__label #{text}
+            if block
+                block

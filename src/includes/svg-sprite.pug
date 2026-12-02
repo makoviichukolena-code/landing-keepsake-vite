@@ -1,0 +1,8 @@
+//- Інлайн SVG-спрайт, згенерований з data/icons.pug
+svg.sprite(aria-hidden='true', focusable='false')
+  each icon, name in icons
+    symbol(id=`icon-${name}`, viewBox='0 0 24 24')
+      if icon.stroke
+        path(d=icon.d, fill='none', stroke='currentColor', stroke-width='2', stroke-linecap='round', stroke-linejoin='round')
+      else
+        path(d=icon.d)

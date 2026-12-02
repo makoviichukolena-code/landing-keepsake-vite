@@ -1,4 +1,31 @@
 header.header
-    .header-inner
-        include logo
-        include navigation
+  .container.header__inner
+    a.logo(href='#top', aria-label=`${site.name} — home`)
+      span.logo__mark(aria-hidden='true') #{site.name[0]}
+      span.logo__text(aria-hidden='true') #{site.name.slice(1).toLowerCase()}
+
+    input#nav-toggle.nav-toggle.visually-hidden(type='checkbox', aria-label='Toggle navigation menu', aria-controls='menu')
+    label.burger(for='nav-toggle', aria-hidden='true')
+      //- три смужки бургера
+      each _, i in [0, 1, 2]
+        span.burger__bar
+
+    nav#menu.menu(aria-label='Main navigation')
+      ul.nav__list
+        each item in nav
+          li
+            a.nav__link(href=item.href, aria-current=(item.current ? 'page' : null)) #{item.label}
+
+      a.fav(href='#top', aria-label='Favourites')
+        +icon('heart')
+
+      .menu__mobile
+        .menu__actions
+          +btn('Contact us', '#contact')
+            +icon('mail')
+          +btn('Favourites', '#top', 'secondary')
+            +icon('heart')
+        .menu__contacts
+          a.menu__contact(href=`mailto:${site.email}`) #{site.email}
+          a.menu__contact(href=`tel:${site.phoneHref}`) #{site.phone}
+          include ../includes/socials

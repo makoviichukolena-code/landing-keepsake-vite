@@ -1,19 +1,24 @@
 extends ../layouts/main
 
-block fonts
-    include ../includes/fonts
-
 append meta
-    include ../includes/meta
+  meta(name='description', content=site.description)
+  meta(property='og:type', content='website')
+  meta(property='og:title', content=site.title)
+  meta(property='og:description', content=site.description)
 
-block data
-    include ../data/data
 
-block header
-    include ../components/header
+prepend styles
+  link(rel='preload', as='style', href=site.fonts)
 
 block content
-    include ../components/content
-
-block footer
-    include ../components/footer
+  include ../includes/svg-sprite
+  include ../components/header
+  main
+    include ../components/sections/hero
+    include ../components/sections/works
+    include ../components/sections/cta
+    include ../components/sections/services
+    include ../components/sections/stats
+    include ../components/sections/clients
+    include ../components/sections/journal
+  include ../components/footer

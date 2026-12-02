@@ -1,0 +1,18 @@
+mixin work-card(work, index = 0)
+    article.work-card
+        .work-card__media
+            +picture({
+                src: work.fallback,
+                avifSrcset: work.avif,
+                webpSrcset: work.webp,
+                alt: work.alt,
+                width: work.width,
+                height: work.height,
+                lazy: work.lazy !== false,
+                imgClass: 'work-card__img'
+            })
+        .work-card__body
+            h3.work-card__title #{work.title}
+            if work.excerpt
+                p.work-card__excerpt #{work.excerpt}
+            +btn('View project', work.href || '#contact', 'ghost')(aria-label=View project ${work.title})
