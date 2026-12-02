@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: rem(20);
+
+  @include flex-center;
+  @include circle(44px);
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+}

@@ -1,0 +1,15 @@
+.dots {
+  display: flex;
+  gap: 4px;
+
+  &__item {
+    width: 12px;
+    height: 2px;
+    background-color: var(--color-border);
+
+    &--active {
+      width: 16px;
+      background-color: var(--color-accent);
+    }
+  }
+}

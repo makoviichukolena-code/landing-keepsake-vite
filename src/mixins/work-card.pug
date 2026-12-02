@@ -1,18 +1,11 @@
+//- Картка роботи портфоліо (розмітка однієї картки пишеться один раз)
 mixin work-card(work, index = 0)
-    article.work-card
-        .work-card__media
-            +picture({
-                src: work.fallback,
-                avifSrcset: work.avif,
-                webpSrcset: work.webp,
-                alt: work.alt,
-                width: work.width,
-                height: work.height,
-                lazy: work.lazy !== false,
-                imgClass: 'work-card__img'
-            })
-        .work-card__body
-            h3.work-card__title #{work.title}
-            if work.excerpt
-                p.work-card__excerpt #{work.excerpt}
-            +btn('View project', work.href || '#contact', 'ghost')(aria-label=View project ${work.title})
+  - const label = work.category.charAt(0).toUpperCase() + work.category.slice(1)
+  article.card(data-category=work.category)
+    a.card__link(href=work.href || '#works')
+      +picture({ src: `images/${work.image}.webp`, avifSrcset: work.avif, webpSrcset: work.webp, alt: work.alt, width: 360, height: 284, lazy: index >= 3, imgClass: 'card__img' })
+      span.card__overlay
+        span.card__plus(aria-hidden='true') +
+        span.card__title= work.title
+        span.card__line
+        span.card__cat= label

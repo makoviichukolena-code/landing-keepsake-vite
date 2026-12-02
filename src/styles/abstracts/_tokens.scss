@@ -1,0 +1,76 @@
+// Дизайн-токени lab-07
+@use 'sass:string';
+$colors: (
+  'accent': #f95858,
+  'accent-hover': #e44646,
+  'teal': #2cd5c4,
+  'text-dark': #3a3a3c,
+  'text': #666a6e,
+  'muted': #9aa0a6,
+  'bg-light': #f0f3f4,
+  'border': #e1e5e8,
+  'footer': #2a2a2d,
+  'overlay': rgb(30 32 36 / 82%),
+  'white': #fff,
+  'social-rss': #f5a623,
+  'social-fb': #3b5bdb,
+  'social-tw': #1cb5e0,
+  'social-dr': #ea6a9b,
+  'social-pin': #e0383e,
+);
+
+$fonts: (
+  'heading': ('Oswald', sans-serif),
+  'body': ('Open Sans', sans-serif),
+  'logo': ('Dancing Script', cursive),
+);
+
+// Адаптивні токени: base - mobile first, далі перевизначення за брейкпоінтами.
+$layout-tokens: (
+  'base': (
+    'gutter': 20px,
+    'section-gap': 56px,
+    'container-max': 1100px,
+    'header-h': 64px,
+    'fs-h1': 26px,
+    'fs-cta': 22px,
+    'fs-btn': 12px,
+    'fs-quote': 16px,
+    'fs-stat': 38px,
+    'fs-logo': 22px,
+    'logo-circle': 34px,
+    'service-icon': 72px,
+    'thumb': 96px,
+    'card-ratio': string.unquote('1 / 0.72'),
+    'grid-gap': 12px,
+  ),
+  'md': (
+    'gutter': 40px,
+    'section-gap': 72px,
+    'header-h': 72px,
+    'fs-h1': 32px,
+    'fs-cta': 24px,
+    'fs-btn': 13px,
+    'fs-quote': 19px,
+    'fs-stat': 40px,
+    'fs-logo': 26px,
+    'logo-circle': 40px,
+    'service-icon': 96px,
+    'thumb': 150px,
+    'card-ratio': string.unquote('1 / 0.79'),
+  ),
+  'lg': (
+    'gutter': 90px,
+    'section-gap': 90px,
+    'fs-h1': 40px,
+    'fs-cta': 28px,
+    'fs-quote': 22px,
+    'fs-stat': 48px,
+    'grid-gap': 14px,
+  ),
+);
+
+// Категорії фільтра портфоліо (та сама послідовність, що й у src/data)
+$filter-categories: ('all', 'branding', 'identity', 'print', 'web', 'motion');
+
+$social-networks: ('rss', 'fb', 'tw', 'dr', 'pin');

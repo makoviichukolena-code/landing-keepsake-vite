@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.nav {
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    @include mq(lg) {
+      gap: 32px;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-dark);
+
+    @include font(400, var(--fs-btn), 1);
+    @include uppercase-label;
+    @include transition(color);
+
+    &:hover,
+    &[aria-current='page'] {
+      color: var(--color-accent);
+    }
+
+    @include mq(md) {
+      padding: 0;
+      border-bottom: 0;
+    }
+  }
+}

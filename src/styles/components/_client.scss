@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+.client {
+  flex: 0 0 50%;
+  padding: 12px 8px;
+  text-align: center;
+  color: var(--color-muted);
+
+  @include font(700, rem(18), 1);
+
+  @include mq(md) {
+    flex-basis: 33.333%;
+  }
+
+  @include mq(lg) {
+    flex-basis: 16.666%;
+  }
+}

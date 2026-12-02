@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+.cta {
+  text-align: center;
+
+  &__title {
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+
+    @include font(300, var(--fs-cta), 1.3);
+    @include uppercase-label(3px);
+  }
+}

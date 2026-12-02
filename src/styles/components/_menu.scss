@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+.menu {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  padding-bottom: 20px;
+
+  &__mobile {
+    @include mq(md) {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 16px;
+    background-color: var(--color-bg-light);
+  }
+
+  &__contact:hover {
+    color: var(--color-accent);
+  }
+
+  @include mq(md) {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 0;
+  }
+
+  @include mq(lg) {
+    gap: 32px;
+  }
+}

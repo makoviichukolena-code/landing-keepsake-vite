@@ -1,16 +1,22 @@
-*, html, body {
-  font-family: "Montserrat", sans-serif;
-}
+@use '../abstracts' as *;
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+
+  @include motion-safe {
+    scroll-behavior: smooth;
+  }
 }
 
-a {
-  cursor: pointer;
-  text-decoration: none;
+body {
+  padding-top: var(--header-h);
+  font-family: var(--font-body);
+  font-size: rem(14);
+  line-height: 22px;
+  color: var(--color-text);
+  background-color: var(--color-white);
 }
 
-a:hover {
-  text-decoration: underline;
+:focus-visible {
+  @include focus-ring;
 }

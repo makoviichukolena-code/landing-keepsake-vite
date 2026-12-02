@@ -1,0 +1,28 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@mixin emit-tokens($tokens) {
+  @each $name, $value in $tokens {
+    --#{$name}: #{$value};
+  }
+}
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @include emit-tokens(map.get($layout-tokens, 'base'));
+}
+
+@each $bp, $tokens in map.remove($layout-tokens, 'base') {
+  @include mq($bp) {
+    :root {
+      @include emit-tokens($tokens);
+    }
+  }
+}

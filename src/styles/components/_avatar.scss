@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+.avatar {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+
+  @include flex-center;
+  @include circle(36px);
+  @include font(400, rem(12), 1);
+}

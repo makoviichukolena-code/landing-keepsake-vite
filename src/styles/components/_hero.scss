@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+.hero {
+  padding-block: var(--section-gap);
+  background-color: var(--color-bg-light);
+
+  &__title {
+    color: var(--color-text-dark);
+
+    @include font(300, var(--fs-h1), 1.25);
+    @include uppercase-label(3px);
+  }
+
+  &__text {
+    max-width: 520px;
+    margin-top: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+
+    @include mq(md) {
+      flex-direction: row;
+    }
+  }
+}

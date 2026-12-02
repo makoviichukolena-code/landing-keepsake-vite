@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+.social {
+  color: var(--color-white);
+
+  @include flex-center;
+  @include circle(24px);
+  @include font(700, rem(9), 1);
+  @include uppercase-label(0);
+  @include transition(opacity);
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @each $network in $social-networks {
+    &--#{$network} {
+      background-color: var(--color-social-#{$network});
+    }
+  }
+}

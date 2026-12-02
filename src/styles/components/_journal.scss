@@ -1,0 +1,8 @@
+.journal {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    margin-top: 24px;
+  }
+}

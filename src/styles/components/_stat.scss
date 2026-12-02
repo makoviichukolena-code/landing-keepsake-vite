@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+.stat {
+  flex: 1 1 50%;
+  padding: 24px 8px;
+  text-align: center;
+
+  &__num {
+    display: block;
+    color: var(--color-text-dark);
+
+    @include font(300, var(--fs-stat), 1);
+  }
+
+  &__label {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-muted);
+
+    @include font(400, rem(11), 1);
+    @include uppercase-label;
+  }
+
+  @include mq(md) {
+    flex: 1 1 0;
+  }
+}

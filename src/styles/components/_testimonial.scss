@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+.testimonial {
+  margin-top: 32px;
+  padding: 24px;
+  background-color: var(--color-bg-light);
+
+  &__mark {
+    display: block;
+    height: 32px;
+    color: var(--color-accent);
+
+    @include font(400, rem(56), 1);
+  }
+
+  &__text {
+    color: var(--color-text);
+
+    @include font(300, var(--fs-quote), 1.6, var(--font-body));
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  @include mq(md) {
+    padding: 32px;
+  }
+}

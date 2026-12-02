@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.sprite {
+  display: none;
+}

@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-dark);
+
+  @include font(700, var(--fs-logo), 1, var(--font-logo));
+
+  &__mark {
+    background-color: var(--color-text-dark);
+    color: var(--color-white);
+
+    @include flex-center;
+    @include circle(var(--logo-circle));
+  }
+}

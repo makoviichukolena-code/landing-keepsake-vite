@@ -1,0 +1,49 @@
+@use '../abstracts' as *;
+
+.works {
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    @include mq(md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  &__more .btn {
+    width: 100%;
+
+    @include mq(md) {
+      width: auto;
+    }
+  }
+}
+
+// Фільтр на :checked ~ (радіокнопки мають клас filter--<категорія>)
+.filter:focus-visible ~ .works__head .chips {
+  @include focus-ring($offset: 0);
+}
+
+@each $category in $filter-categories {
+  .filter--#{$category}:checked ~ .works__head .chip[for='f-#{$category}'] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  @if $category != 'all' {
+    .filter--#{$category}:checked ~ .grid .card:not([data-category='#{$category}']) {
+      display: none;
+    }
+  }
+}

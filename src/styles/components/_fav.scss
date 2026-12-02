@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+// На мобільному ховається (його дублює кнопка в .menu__actions)
+.fav {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  @include mq(md) {
+    display: flex;
+  }
+}

@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+.burger {
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+
+  @include flex-center(column);
+
+  &__bar {
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-text-dark);
+
+    @include transition(transform opacity);
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}

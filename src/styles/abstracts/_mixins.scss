@@ -1,0 +1,56 @@
+@use 'sass:list';
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin focus-ring($color: var(--color-teal), $offset: 2px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin flex-center($direction: row) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @if $direction != row {
+    flex-direction: $direction;
+  }
+}
+
+@mixin circle($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+@mixin font($weight, $size, $line-height, $family: var(--font-heading)) {
+  font: #{$weight} #{$size}/#{$line-height} #{$family};
+}
+
+@mixin uppercase-label($letter-spacing: 1px) {
+  letter-spacing: $letter-spacing;
+  text-transform: uppercase;
+}
+
+// Анімації лише для тих, хто не вимкнув рух (замість `transition: none !important`)
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// @include transition(background-color color, 0.2s);
+@mixin transition($properties, $duration: 0.2s) {
+  @include motion-safe {
+    transition-property: list.join($properties, (), comma);
+    transition-duration: $duration;
+  }
+}

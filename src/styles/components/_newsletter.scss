@@ -1,0 +1,19 @@
+.newsletter {
+  flex: 0 1 380px;
+
+  &__success {
+    display: none;
+    padding: 16px;
+    border: 1px solid var(--color-teal);
+    color: var(--color-teal);
+
+    &:target {
+      display: block;
+    }
+  }
+
+  &:has(.newsletter__success:target) .form,
+  &:has(.newsletter__success:target) .footer__text {
+    display: none;
+  }
+}

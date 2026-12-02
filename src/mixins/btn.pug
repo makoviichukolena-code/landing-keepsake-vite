@@ -1,14 +1,20 @@
+//- Кнопка/посилання. block — вкладений вміст (іконка), &attributes — довільні атрибути
 mixin btn(text, href = null, modifier = 'primary')
-    - const classes = ['btn', `btn--`+modifier]
-    if href
-        a(href=href class=classes)&attributes(attributes)
-            if text
-                span.btn__label #{text}
-            if block
-                block
-    else
-        button(type="button" class=classes)&attributes(attributes)
-            if text
-                span.btn__label #{text}
-            if block
-                block
+  - const classes = ['btn']
+  case modifier
+    when 'secondary'
+      - classes.push('btn--secondary')
+    default
+      - classes.push('btn--primary')
+  if href
+    a(href=href, class=classes)&attributes(attributes)
+      if block
+        block
+      if text
+        | #{text}
+  else
+    button(type=attributes.type || 'button', class=classes)&attributes(attributes)
+      if block
+        block
+      if text
+        | #{text}

@@ -1,0 +1,18 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'sm': 480px,
+  'md': 768px,
+  'lg': 1280px,
+);
+
+// Mobile first: усередині лише min-width.
+@mixin mq($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error 'Невідомий брейкпоінт: #{$bp}';
+  }
+
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}

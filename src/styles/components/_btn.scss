@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+
+  @include font(400, var(--fs-btn), 1);
+  @include uppercase-label;
+  @include transition(background-color color border-color);
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  &--primary {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+    }
+  }
+
+  &--secondary {
+    background-color: var(--color-white);
+    border-color: var(--color-border);
+    color: var(--color-text-dark);
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+}
