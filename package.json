@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"require('fs').renameSync('dist/index.pug.html', 'dist/index.html')\"",
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
     "format": "prettier --write \"src/**/*.{pug,scss,js,json,md}\"",
