@@ -5,9 +5,16 @@ section#journal.section.journal(aria-labelledby='journal-title')
     .journal__list
       each entry in journal
         article.entry
-          +picture({ src: `images/${entry.image}.webp`, alt: entry.alt, width: 150, height: 150, imgClass: 'entry__img', sizes: '(min-width: 768px) 150px, 96px' })
+          +picture({
+            src: `images/${entry.image}.webp`,
+            alt: entry.alt,
+            width: 150,
+            height: 150,
+            imgClass: 'entry__img',
+            sizes: '(min-width: 768px) 150px, 96px',
+          })
           .entry__body
-            p.entry__meta #{entry.date} / #[span.entry__cat #{entry.category}]
-            h3.entry__title #{entry.title}
-            p.entry__text #{entry.text}
+            p.entry__meta #{ entry.date } / #[span.entry__cat #{ entry.category }]
+            h3.entry__title #{ entry.title }
+            p.entry__text #{ entry.text }
             a.entry__more(href='#journal') Read more &gt;

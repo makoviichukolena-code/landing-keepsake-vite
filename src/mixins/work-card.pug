@@ -2,5 +2,12 @@ include picture
 
 mixin workCard(work, eager)
   article.work-card&attributes(attributes)
-    +picture({ name: work.id, alt: work.alt, width: 720, height: 570, eager: eager, sizes: '(min-width: 1280px) 357px, (min-width: 768px) 30vw, 100vw' }).work-card__img
+    +picture({
+      name: work.id,
+      alt: work.alt,
+      width: 720,
+      height: 570,
+      eager: eager,
+      sizes: '(min-width: 1280px) 357px, (min-width: 768px) 30vw, 100vw',
+    }).work-card__img
     h3.work-card__title= work.title

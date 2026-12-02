@@ -1,5 +1,6 @@
 // Дизайн-токени lab-07
 @use 'sass:string';
+
 $colors: (
   'accent': #f95858,
   'accent-hover': #e44646,
@@ -16,13 +17,21 @@ $colors: (
   'social-fb': #3b5bdb,
   'social-tw': #1cb5e0,
   'social-dr': #ea6a9b,
-  'social-pin': #e0383e,
+  'social-pin': #e0383e
 );
-
 $fonts: (
-  'heading': ('Oswald', sans-serif),
-  'body': ('Open Sans', sans-serif),
-  'logo': ('Dancing Script', cursive),
+  'heading': (
+    'Oswald',
+    sans-serif
+  ),
+  'body': (
+    'Open Sans',
+    sans-serif
+  ),
+  'logo': (
+    'Dancing Script',
+    cursive
+  )
 );
 
 // Адаптивні токени: base - mobile first, далі перевизначення за брейкпоінтами.
@@ -42,7 +51,7 @@ $layout-tokens: (
     'service-icon': 72px,
     'thumb': 96px,
     'card-ratio': string.unquote('1 / 0.72'),
-    'grid-gap': 12px,
+    'grid-gap': 12px
   ),
   'md': (
     'gutter': 40px,
@@ -57,7 +66,7 @@ $layout-tokens: (
     'logo-circle': 40px,
     'service-icon': 96px,
     'thumb': 150px,
-    'card-ratio': string.unquote('1 / 0.79'),
+    'card-ratio': string.unquote('1 / 0.79')
   ),
   'lg': (
     'gutter': 90px,
@@ -66,11 +75,10 @@ $layout-tokens: (
     'fs-cta': 28px,
     'fs-quote': 22px,
     'fs-stat': 48px,
-    'grid-gap': 14px,
-  ),
+    'grid-gap': 14px
+  )
 );
 
 // Категорії фільтра портфоліо (та сама послідовність, що й у src/data)
 $filter-categories: ('all', 'branding', 'identity', 'print', 'web', 'motion');
-
 $social-networks: ('rss', 'fb', 'tw', 'dr', 'pin');

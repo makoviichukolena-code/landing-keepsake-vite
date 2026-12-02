@@ -2,17 +2,24 @@ section#works.section.works(aria-labelledby='works-title')
   .container
     //- радіокнопки фільтра — сиблінги .works__head і .grid (фільтр на :checked ~)
     each cat, i in categories
-      input.filter.visually-hidden(id=`f-${cat.id}`, type='radio', name='filter', checked=(i ===0))
+      input.filter.visually-hidden(
+        id=`f-${cat.id}`,
+        type='radio',
+        name='filter',
+        checked=i === 0
+      )
 
     .works__head
       h2#works-title.section__title Our awesome works
       .chips(role='group', aria-label='Filter works by category')
         each cat in categories
-          label.chip(for=`f-${cat.id}`) #{cat.label}
+          label.chip(for=`f-${cat.id}`) #{ cat.label }
 
     .grid
       each work, i in works
         +workCard(work, i)
 
     .works__more
-      +btn('Load more works', '#works', 'secondary')(aria-label='Load more works')
+      +btn('Load more works', '#works', 'secondary')(
+        aria-label='Load more works'
+      )

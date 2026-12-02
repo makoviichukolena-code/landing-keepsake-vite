@@ -10,10 +10,10 @@ mixin btn(text, href = null, modifier = 'primary')
       if block
         block
       if text
-        | #{text}
+        | #{ text }
   else
     button(type=attributes.type || 'button', class=classes)&attributes(attributes)
       if block
         block
       if text
-        | #{text}
+        | #{ text }

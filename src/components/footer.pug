@@ -3,11 +3,11 @@ footer#contact.footer
     .footer__links
       each col in footerCols
         .footer__col
-          h2.footer__title #{col.title}
+          h2.footer__title #{ col.title }
           ul
             each link in col.links
               li
-                a.footer__link(href=link.href) #{link.label}
+                a.footer__link(href=link.href) #{ link.label }
 
     .newsletter
       h2.footer__title Newsletter
@@ -15,7 +15,12 @@ footer#contact.footer
       form.form(action='#newsletter-success', method='get')
         .form__row
           label.visually-hidden(for='nl-email') Email address
-          input#nl-email.form__input(type='email', name='email', placeholder='Your email', required)
+          input#nl-email.form__input(
+            type='email',
+            name='email',
+            placeholder='Your email',
+            required
+          )
           +btn('Subscribe', null)(type='submit')
         label.form__consent
           input(type='checkbox', name='consent', required)
@@ -26,7 +31,7 @@ footer#contact.footer
   .footer__bottom
     .container.footer__bottom-inner
       include ../includes/socials
-      p © #{site.year} #{site.name}. All rights reserved.
+      p © #{ site.year } #{ site.name }. All rights reserved.
 
   a.to-top(href='#top', aria-label='Back to top')
     +icon('arrow-up')

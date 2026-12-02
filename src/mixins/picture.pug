@@ -4,16 +4,16 @@ mixin picture(opts)
   - const set = (ext) => widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ')
   - const fallback = `${dir}/${name}-${widths[widths.length - 1]}.jpg`
   picture
-    source(type='image/avif' srcset=set('avif') sizes=sizes)
-    source(type='image/webp' srcset=set('webp') sizes=sizes)
+    source(type='image/avif', srcset=set('avif'), sizes=sizes)
+    source(type='image/webp', srcset=set('webp'), sizes=sizes)
     img(
-      src=fallback
-      srcset=set('jpg')
-      sizes=sizes
-      alt=alt
-      width=width
-      height=height
-      decoding='async'
-      loading=eager ? undefined : 'lazy'
+      src=fallback,
+      srcset=set('jpg'),
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      decoding='async',
+      loading=eager ? undefined : 'lazy',
       fetchpriority=eager ? 'high' : undefined
     )&attributes(attributes)

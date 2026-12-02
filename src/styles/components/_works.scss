@@ -42,7 +42,9 @@
   }
 
   @if $category != 'all' {
-    .filter--#{$category}:checked ~ .grid .card:not([data-category='#{$category}']) {
+    .filter--#{$category}:checked
+      ~ .grid
+      .card:not([data-category='#{$category}']) {
       display: none;
     }
   }

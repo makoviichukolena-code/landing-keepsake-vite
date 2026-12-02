@@ -5,5 +5,11 @@ mixin icon(name, label = null)
       - mod = 'icon--stroke'
     default
       - mod = ''
-  svg.icon(class=mod, aria-hidden=(label ? null : 'true'), role=(label ? 'img' : null), aria-label=label, focusable='false')&attributes(attributes)
+  svg.icon(
+    class=mod,
+    aria-hidden=label ? null : 'true',
+    role=label ? 'img' : null,
+    aria-label=label,
+    focusable='false'
+  )&attributes(attributes)
     use(href=`#icon-${name}`)
